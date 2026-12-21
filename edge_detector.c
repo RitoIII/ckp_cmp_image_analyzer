@@ -32,7 +32,7 @@ static int detect_signal(
     int x, y;
     int y_min, y_max, y_mid;
     int previous_state = -1;
-    int red_count, blue_count;
+    
     int upper_count, lower_count;
     int current_state;
 

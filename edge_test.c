@@ -132,6 +132,14 @@ printf("\nSincronizando CKP y CMP...\n");
 
 if (synchronize_ckp_cmp(&ckp, &cmp, &sync)) {
     print_synchronized_signal(&sync);
+        if (synchronize_ckp_cmp(&ckp, &cmp, &sync)) {
+        print_synchronized_signal(&sync);
+        calibrate_and_print_timing(&sync, 95, 1132, 250.0);
+         if (export_pic_tables(&sync, "ngc_generated_tables.c", 1)) {
+            printf("Tablas para PIC18F46K22 generadas en: ngc_generated_tables.c\n");
+            }
+    }
+
 }
 else {
     printf("Error sincronizando las señales.\n");

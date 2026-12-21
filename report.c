@@ -86,9 +86,8 @@ if (available < 136) {
            "la tabla CMP quedara incompleta.\n", available);
 }
 
-    /* 2. Calcular tiempo promedio limpio de medio diente normal (sin jitter de pixel) */
-   size_t last = (start_idx + 128 < sync->count) ? start_idx + 128 : sync->count;
-        for (i = start_idx + 1; i < last; i++)  {
+       /* 2. Calcular tiempo promedio limpio de medio diente normal */
+    for (i = start_idx + 1; i < start_idx + 128; i++) {
         if (sync->steps[i].delta_us > 800.0 && sync->steps[i].delta_us < 2500.0) {
             sum_normal_us += sync->steps[i].delta_us;
             count_normal++;
@@ -97,14 +96,26 @@ if (available < 136) {
 
     double avg_half_tooth = (count_normal > 0) ? (sum_normal_us / (double)count_normal) : 1446.5;
 
+    /* ===== NUEVO: promedio del GAP ===== */
+    double sum_gap = 0.0;
+    size_t count_gap = 0;
+    for (i = start_idx; i < sync->count; i++) {
+        if (sync->steps[i].delta_us > 3500.0) {
+            sum_gap += sync->steps[i].delta_us;
+            count_gap++;
+        }
+    }
+    double avg_gap = (count_gap > 0) ? sum_gap / (double)count_gap : avg_half_tooth * 4.8;
+    /* ===== FIN NUEVO ===== */
+
     if (use_captured_rpm) {
         normal_preload = (uint16_t)(65536.0 - avg_half_tooth);
-        /* En rueda 36-2, la ventana completa son 3 dientes (6 medios dientes): 1 normal + 5 largos */
-        gap_preload = (uint16_t)(65536.0 - (avg_half_tooth * 5.0));
+        gap_preload = (uint16_t)(65536.0 - avg_gap);   /* <-- CAMBIADO (antes: avg_half_tooth * 5.0) */
     } else {
-        normal_preload = 0xFBB4; /* 1100 us (~757 RPM) */
-        gap_preload = 0xEA74;    /* 5500 us (ventana exacta 3 dientes) */
+        normal_preload = 0xFBB4;
+        gap_preload = 0xEA74;
     }
+
 
     f = fopen(filename, "w");
     if (f == NULL)
@@ -114,36 +125,35 @@ if (available < 136) {
     fprintf(f, "/* Medio diente promedio: %.1f us | Preload normal: 0x%04X | Preload GAP: 0x%04X */\n\n",
             avg_half_tooth, normal_preload, gap_preload);
 
-    /* 3. Exportar tabla ngc_ckp_steps[68] */
-    fprintf(f, "static const ngc_step_t ngc_ckp_steps[68] = {\n");
-    for (i = 0; i < 68; i++) {
+        /* 3. Exportar tabla ngc_ckp_steps[64] */
+    fprintf(f, "static const ngc_step_t ngc_ckp_steps[64] = {\n");
+    for (i = 0; i < 64; i++) {
         size_t idx = start_idx + i;
-        int is_gap = (i == 33 || i == 67);
-        uint16_t preload = is_gap ? gap_preload : normal_preload;
+
+        /* El preload de la entrada i dura hasta el evento i+1.
+           Si el siguiente paso es un GAP, esta entrada lleva el preload largo. */
+        int is_long = (idx + 1 < sync->count) &&
+                      (sync->steps[idx + 1].delta_us > 3500.0);
+        uint16_t preload = is_long ? gap_preload : normal_preload;
 
         fprintf(f, "    {%u, 0x%04X}, /* Paso %2zu | X=%4d %s */\n",
                 sync->steps[idx].ckp_state,
                 preload,
                 i,
                 sync->steps[idx].x,
-                is_gap ? "<-- VENTANA GAP" : "");
+                is_long ? "<-- NIVEL LARGO (dura hasta el gap)" : "");
     }
     fprintf(f, "};\n\n");
 
-    /* 4. Exportar tabla ngc_cmp_sync_steps[136] (720 grados completos) */
-    fprintf(f, "static const uint8_t ngc_cmp_sync_steps[136] = {\n");
-   for (i = 0; i < 136; i++) {
-    if (i == 0)
-        fprintf(f, "    /* === PRIMERA VUELTA (0 - 360 grados) === */\n");
-    if (i == 68)
-        fprintf(f, "\n    /* === SEGUNDA VUELTA (360 - 720 grados) === */\n");
+        /* 4. Exportar tabla ngc_cmp_sync_steps[128] (720 grados completos) */
+    fprintf(f, "static const uint8_t ngc_cmp_sync_steps[128] = {\n");
+    for (i = 0; i < 128; i++) {
+        size_t idx = start_idx + i;
 
-    if (start_idx + i >= sync->count) {
-        fprintf(f, "    0, /* Paso %3zu | SIN DATOS (captura incompleta) */\n", i);
-        continue;
-    }
-
-    size_t idx = start_idx + i;
+        if (i == 0)
+            fprintf(f, "    /* === PRIMERA VUELTA (0 - 360 grados) === */\n");
+        if (i == 64)
+            fprintf(f, "\n    /* === SEGUNDA VUELTA (360 - 720 grados) === */\n");
 
         fprintf(f, "    %u, /* Paso %3zu | Diente %2zu | X=%4d | CKP=%u */\n",
                 sync->steps[idx].cmp_state,

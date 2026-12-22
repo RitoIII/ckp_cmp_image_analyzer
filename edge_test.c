@@ -128,22 +128,73 @@ else {
         printf("Se conservaran las detecciones originales.\n");
     }
 }
+
 printf("\nSincronizando CKP y CMP...\n");
 
 if (synchronize_ckp_cmp(&ckp, &cmp, &sync)) {
+
     print_synchronized_signal(&sync);
-        if (synchronize_ckp_cmp(&ckp, &cmp, &sync)) {
-        print_synchronized_signal(&sync);
-        calibrate_and_print_timing(&sync, 95, 1132, 250.0);
-         if (export_pic_tables(&sync, "ngc_generated_tables.c", 1)) {
-            printf("Tablas para PIC18F46K22 generadas en: ngc_generated_tables.c\n");
-            }
+
+    /* =========================================
+       CALIBRACION HORIZONTAL DE ESTA IMAGEN
+       ========================================= */
+
+    int grid_x_start;
+    int grid_x_end;
+    double total_grid_ms;
+
+    printf("\n====================================\n");
+    printf("     CALIBRACION DE LA IMAGEN\n");
+    printf("====================================\n");
+
+    printf("\nPixel X de la primera referencia: ");
+    if (scanf("%d", &grid_x_start) != 1) {
+        printf("Error leyendo X inicial.\n");
+        return 1;
+    }
+
+    printf("Pixel X de la segunda referencia: ");
+    if (scanf("%d", &grid_x_end) != 1) {
+        printf("Error leyendo X final.\n");
+        return 1;
+    }
+
+    printf("Tiempo entre ambas referencias (ms): ");
+    if (scanf("%lf", &total_grid_ms) != 1) {
+        printf("Error leyendo tiempo.\n");
+        return 1;
+    }
+
+    if (grid_x_end <= grid_x_start || total_grid_ms <= 0.0) {
+        printf("Calibracion invalida.\n");
+        return 1;
+    }
+
+    /* Calcular tiempos individuales */
+    calibrate_and_print_timing(
+        &sync,
+        grid_x_start,
+        grid_x_end,
+        total_grid_ms
+    );
+
+    /* Generar tablas */
+    if (export_pic_tables(
+        &sync,
+        "ngc_generated_tables.c",
+        1))
+    {
+        printf("\nTablas para PIC18F46K22 generadas correctamente.\n");
+    }
+    else {
+        printf("\nError generando las tablas PIC.\n");
     }
 
 }
 else {
     printf("Error sincronizando las señales.\n");
 }
+
     print_signal("CKP ROJO", &ckp);
     print_signal("CMP AZUL", &cmp);
 

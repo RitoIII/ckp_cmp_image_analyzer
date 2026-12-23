@@ -1,3 +1,4 @@
+
 #ifndef SYNCHRONIZER_H
 #define SYNCHRONIZER_H
 
@@ -12,13 +13,20 @@ typedef struct {
     uint8_t ckp_state;
     uint8_t cmp_state;
     size_t ckp_index;
-    double time_us;    /* Tiempo absoluto en microsegundos desde el inicio de la grilla */
-    double delta_us;   /* Tiempo transcurrido desde el flanco anterior en microsegundos */
+    double time_us;
+    double delta_us;
 } sync_step_t;
 
 typedef struct {
     sync_step_t steps[MAX_SYNC_STEPS];
     size_t count;
+
+    /* Datos de calibración de la imagen */
+    int grid_x_start;
+    int grid_x_end;
+    double us_per_px;
+    uint8_t calibrated;
+
 } synchronized_signal_t;
 
 int synchronize_ckp_cmp(

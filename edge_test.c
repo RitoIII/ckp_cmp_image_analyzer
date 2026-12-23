@@ -179,10 +179,11 @@ if (synchronize_ckp_cmp(&ckp, &cmp, &sync)) {
     );
 
     /* Generar tablas */
-    if (export_pic_tables(
-        &sync,
-        "ngc_generated_tables.c",
-        1))
+   if (export_pic_tables(
+    &sync,
+    &cmp,
+    "ngc_generated_tables.c",
+    1))
     {
         printf("\nTablas para PIC18F46K22 generadas correctamente.\n");
     }

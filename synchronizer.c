@@ -104,6 +104,10 @@ void calibrate_and_print_timing(
         return;
 
     us_per_px = (total_grid_ms * 1000.0) / (double)grid_width_px;
+sync->grid_x_start = grid_x_start;
+sync->grid_x_end = grid_x_end;
+sync->us_per_px = us_per_px;
+sync->calibrated = 1;
 
     printf("\n====================================================================\n");
     printf("          CALIBRACION TEMPORAL (%.2f us/pixel)\n", us_per_px);

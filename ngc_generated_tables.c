@@ -1,203 +1,312 @@
-/* Tablas generadas automaticamente desde captura de osciloscopio */
+/* Tablas generadas automaticamente desde captura */
 /* Medio diente promedio: 1411.6 us | Preload normal: 0xFA7C | Preload GAP: 0xE3CF */
 
-static const ngc_step_t ngc_ckp_steps[64] = {
-    {0, 0xFA7C}, /* Paso  0 | X= 315  */
-    {1, 0xFA7C}, /* Paso  1 | X= 322  */
-    {0, 0xFA7C}, /* Paso  2 | X= 326  */
-    {1, 0xFA7C}, /* Paso  3 | X= 333  */
-    {0, 0xFA7C}, /* Paso  4 | X= 339  */
-    {1, 0xFA7C}, /* Paso  5 | X= 345  */
-    {0, 0xFA7C}, /* Paso  6 | X= 351  */
-    {1, 0xFA7C}, /* Paso  7 | X= 357  */
-    {0, 0xFA7C}, /* Paso  8 | X= 363  */
-    {1, 0xFA7C}, /* Paso  9 | X= 370  */
-    {0, 0xFA7C}, /* Paso 10 | X= 374  */
-    {1, 0xFA7C}, /* Paso 11 | X= 381  */
-    {0, 0xFA7C}, /* Paso 12 | X= 387  */
-    {1, 0xFA7C}, /* Paso 13 | X= 393  */
-    {0, 0xFA7C}, /* Paso 14 | X= 398  */
-    {1, 0xFA7C}, /* Paso 15 | X= 405  */
-    {0, 0xFA7C}, /* Paso 16 | X= 410  */
-    {1, 0xFA7C}, /* Paso 17 | X= 416  */
-    {0, 0xFA7C}, /* Paso 18 | X= 421  */
-    {1, 0xFA7C}, /* Paso 19 | X= 427  */
-    {0, 0xFA7C}, /* Paso 20 | X= 433  */
-    {1, 0xFA7C}, /* Paso 21 | X= 439  */
-    {0, 0xFA7C}, /* Paso 22 | X= 444  */
-    {1, 0xFA7C}, /* Paso 23 | X= 450  */
-    {0, 0xFA7C}, /* Paso 24 | X= 456  */
-    {1, 0xFA7C}, /* Paso 25 | X= 463  */
-    {0, 0xFA7C}, /* Paso 26 | X= 471  */
-    {1, 0xFA7C}, /* Paso 27 | X= 473  */
-    {0, 0xFA7C}, /* Paso 28 | X= 479  */
-    {1, 0xFA7C}, /* Paso 29 | X= 485  */
-    {0, 0xE3CF}, /* Paso 30 | X= 491 <-- NIVEL LARGO (dura hasta el gap) */
-    {1, 0xFA7C}, /* Paso 31 | X= 520  */
-    {0, 0xFA7C}, /* Paso 32 | X= 526  */
-    {1, 0xFA7C}, /* Paso 33 | X= 533  */
-    {0, 0xFA7C}, /* Paso 34 | X= 538  */
-    {1, 0xFA7C}, /* Paso 35 | X= 545  */
-    {0, 0xFA7C}, /* Paso 36 | X= 550  */
-    {1, 0xFA7C}, /* Paso 37 | X= 556  */
-    {0, 0xFA7C}, /* Paso 38 | X= 561  */
-    {1, 0xFA7C}, /* Paso 39 | X= 567  */
-    {0, 0xFA7C}, /* Paso 40 | X= 573  */
-    {1, 0xFA7C}, /* Paso 41 | X= 579  */
-    {0, 0xFA7C}, /* Paso 42 | X= 584  */
-    {1, 0xFA7C}, /* Paso 43 | X= 590  */
-    {0, 0xFA7C}, /* Paso 44 | X= 596  */
-    {1, 0xFA7C}, /* Paso 45 | X= 603  */
-    {0, 0xFA7C}, /* Paso 46 | X= 607  */
-    {1, 0xFA7C}, /* Paso 47 | X= 613  */
-    {0, 0xFA7C}, /* Paso 48 | X= 619  */
-    {1, 0xFA7C}, /* Paso 49 | X= 624  */
-    {0, 0xFA7C}, /* Paso 50 | X= 633  */
-    {1, 0xFA7C}, /* Paso 51 | X= 637  */
-    {0, 0xFA7C}, /* Paso 52 | X= 643  */
-    {1, 0xFA7C}, /* Paso 53 | X= 649  */
-    {0, 0xFA7C}, /* Paso 54 | X= 654  */
-    {1, 0xFA7C}, /* Paso 55 | X= 661  */
-    {0, 0xFA7C}, /* Paso 56 | X= 666  */
-    {1, 0xFA7C}, /* Paso 57 | X= 672  */
-    {0, 0xFA7C}, /* Paso 58 | X= 678  */
-    {1, 0xFA7C}, /* Paso 59 | X= 685  */
-    {0, 0xFA7C}, /* Paso 60 | X= 690  */
-    {1, 0xFA7C}, /* Paso 61 | X= 696  */
-    {0, 0xFA7C}, /* Paso 62 | X= 701  */
-    {1, 0xE3CF}, /* Paso 63 | X= 707 <-- NIVEL LARGO (dura hasta el gap) */
+/* CKP: secuencia cronologica ampliada */
+static const ngc_step_t ngc_ckp_steps[149] = {
+    {0, 0xF97A}, /* Evento 0 | X=315 */
+    {1, 0xFC46}, /* Evento 1 | X=322 */
+    {0, 0xF97A}, /* Evento 2 | X=326 */
+    {1, 0xFE23}, /* Evento 3 | X=333 */
+    {1, 0xFC46}, /* Evento 4 | X=335 */
+    {0, 0xFA69}, /* Evento 5 | X=339 */
+    {1, 0xFF11}, /* Evento 6 | X=345 */
+    {1, 0xFB57}, /* Evento 7 | X=346 */
+    {0, 0xFA69}, /* Evento 8 | X=351 */
+    {1, 0xFD34}, /* Evento 9 | X=357 */
+    {1, 0xFD34}, /* Evento 10 | X=360 */
+    {0, 0xF97A}, /* Evento 11 | X=363 */
+    {1, 0xFF11}, /* Evento 12 | X=370 */
+    {1, 0xFD34}, /* Evento 13 | X=371 */
+    {0, 0xF97A}, /* Evento 14 | X=374 */
+    {1, 0xFA69}, /* Evento 15 | X=381 */
+    {0, 0xFA69}, /* Evento 16 | X=387 */
+    {1, 0xFB57}, /* Evento 17 | X=393 */
+    {0, 0xF97A}, /* Evento 18 | X=398 */
+    {1, 0xFB57}, /* Evento 19 | X=405 */
+    {0, 0xFA69}, /* Evento 20 | X=410 */
+    {1, 0xFB57}, /* Evento 21 | X=416 */
+    {0, 0xFA69}, /* Evento 22 | X=421 */
+    {1, 0xFA69}, /* Evento 23 | X=427 */
+    {0, 0xFA69}, /* Evento 24 | X=433 */
+    {1, 0xFB57}, /* Evento 25 | X=439 */
+    {0, 0xFA69}, /* Evento 26 | X=444 */
+    {1, 0xFA69}, /* Evento 27 | X=450 */
+    {0, 0xF97A}, /* Evento 28 | X=456 */
+    {1, 0xF88C}, /* Evento 29 | X=463 */
+    {0, 0xFE23}, /* Evento 30 | X=471 */
+    {1, 0xFF11}, /* Evento 31 | X=473 */
+    {1, 0xFB57}, /* Evento 32 | X=474 */
+    {0, 0xFA69}, /* Evento 33 | X=479 */
+    {1, 0xFF11}, /* Evento 34 | X=485 */
+    {1, 0xFB57}, /* Evento 35 | X=486 */
+    {0, 0xF79D}, /* Evento 36 | X=491 */
+    {0, 0xF5C0}, /* Evento 37 | X=500 */
+    {0, 0xF79D}, /* Evento 38 | X=511 */
+    {1, 0xFC46}, /* Evento 39 | X=520 */
+    {1, 0xFE23}, /* Evento 40 | X=524 */
+    {0, 0xF97A}, /* Evento 41 | X=526 */
+    {1, 0xFD34}, /* Evento 42 | X=533 */
+    {1, 0xFE23}, /* Evento 43 | X=536 */
+    {0, 0xF97A}, /* Evento 44 | X=538 */
+    {1, 0xFB57}, /* Evento 45 | X=545 */
+    {0, 0xFA69}, /* Evento 46 | X=550 */
+    {1, 0xFB57}, /* Evento 47 | X=556 */
+    {0, 0xFA69}, /* Evento 48 | X=561 */
+    {1, 0xFA69}, /* Evento 49 | X=567 */
+    {0, 0xFA69}, /* Evento 50 | X=573 */
+    {1, 0xFB57}, /* Evento 51 | X=579 */
+    {0, 0xFA69}, /* Evento 52 | X=584 */
+    {1, 0xFA69}, /* Evento 53 | X=590 */
+    {0, 0xF97A}, /* Evento 54 | X=596 */
+    {1, 0xFC46}, /* Evento 55 | X=603 */
+    {0, 0xFA69}, /* Evento 56 | X=607 */
+    {1, 0xFA69}, /* Evento 57 | X=613 */
+    {0, 0xFB57}, /* Evento 58 | X=619 */
+    {1, 0xFE23}, /* Evento 59 | X=624 */
+    {1, 0xF97A}, /* Evento 60 | X=626 */
+    {0, 0xFC46}, /* Evento 61 | X=633 */
+    {1, 0xFD34}, /* Evento 62 | X=637 */
+    {1, 0xFD34}, /* Evento 63 | X=640 */
+    {0, 0xFA69}, /* Evento 64 | X=643 */
+    {1, 0xFF11}, /* Evento 65 | X=649 */
+    {1, 0xFC46}, /* Evento 66 | X=650 */
+    {0, 0xF97A}, /* Evento 67 | X=654 */
+    {1, 0xFB57}, /* Evento 68 | X=661 */
+    {0, 0xFA69}, /* Evento 69 | X=666 */
+    {1, 0xFA69}, /* Evento 70 | X=672 */
+    {0, 0xF97A}, /* Evento 71 | X=678 */
+    {1, 0xFB57}, /* Evento 72 | X=685 */
+    {0, 0xFA69}, /* Evento 73 | X=690 */
+    {1, 0xFB57}, /* Evento 74 | X=696 */
+    {0, 0xFA69}, /* Evento 75 | X=701 */
+    {1, 0xE4FA}, /* Evento 76 | X=707 */
+    {0, 0xFA69}, /* Evento 77 | X=736 */
+    {1, 0xFB57}, /* Evento 78 | X=742 */
+    {0, 0xF97A}, /* Evento 79 | X=747 */
+    {1, 0xFB57}, /* Evento 80 | X=754 */
+    {0, 0xFB57}, /* Evento 81 | X=759 */
+    {1, 0xFF11}, /* Evento 82 | X=764 */
+    {1, 0xFB57}, /* Evento 83 | X=765 */
+    {0, 0xF97A}, /* Evento 84 | X=770 */
+    {1, 0xFA69}, /* Evento 85 | X=777 */
+    {0, 0xFB57}, /* Evento 86 | X=783 */
+    {1, 0xFA69}, /* Evento 87 | X=788 */
+    {0, 0xFA69}, /* Evento 88 | X=794 */
+    {1, 0xFA69}, /* Evento 89 | X=800 */
+    {0, 0xFA69}, /* Evento 90 | X=806 */
+    {1, 0xFA69}, /* Evento 91 | X=812 */
+    {0, 0xFA69}, /* Evento 92 | X=818 */
+    {1, 0xFB57}, /* Evento 93 | X=824 */
+    {0, 0xF97A}, /* Evento 94 | X=829 */
+    {1, 0xFC46}, /* Evento 95 | X=836 */
+    {0, 0xF97A}, /* Evento 96 | X=840 */
+    {1, 0xFB57}, /* Evento 97 | X=847 */
+    {0, 0xFA69}, /* Evento 98 | X=852 */
+    {1, 0xFA69}, /* Evento 99 | X=858 */
+    {0, 0xFA69}, /* Evento 100 | X=864 */
+    {1, 0xFA69}, /* Evento 101 | X=870 */
+    {0, 0xFA69}, /* Evento 102 | X=876 */
+    {1, 0xFA69}, /* Evento 103 | X=882 */
+    {0, 0xFA69}, /* Evento 104 | X=888 */
+    {1, 0xFB57}, /* Evento 105 | X=894 */
+    {0, 0xFA69}, /* Evento 106 | X=899 */
+    {1, 0xFF11}, /* Evento 107 | X=905 */
+    {1, 0xFB57}, /* Evento 108 | X=906 */
+    {0, 0xF88C}, /* Evento 109 | X=911 */
+    {0, 0xF5C0}, /* Evento 110 | X=919 */
+    {0, 0xF2F4}, /* Evento 111 | X=930 */
+    {0, 0xFE23}, /* Evento 112 | X=944 */
+    {1, 0xFF11}, /* Evento 113 | X=946 */
+    {0, 0xFA69}, /* Evento 114 | X=947 */
+    {1, 0xFD34}, /* Evento 115 | X=953 */
+    {1, 0xFD34}, /* Evento 116 | X=956 */
+    {0, 0xFA69}, /* Evento 117 | X=959 */
+    {1, 0xFA69}, /* Evento 118 | X=965 */
+    {0, 0xFA69}, /* Evento 119 | X=971 */
+    {1, 0xFB57}, /* Evento 120 | X=977 */
+    {0, 0xFA69}, /* Evento 121 | X=982 */
+    {1, 0xFB57}, /* Evento 122 | X=988 */
+    {0, 0xFA69}, /* Evento 123 | X=993 */
+    {1, 0xFA69}, /* Evento 124 | X=999 */
+    {0, 0xFA69}, /* Evento 125 | X=1005 */
+    {1, 0xFA69}, /* Evento 126 | X=1011 */
+    {0, 0xFA69}, /* Evento 127 | X=1017 */
+    {1, 0xFB57}, /* Evento 128 | X=1023 */
+    {0, 0xF97A}, /* Evento 129 | X=1028 */
+    {1, 0xFF11}, /* Evento 130 | X=1035 */
+    {1, 0xFB57}, /* Evento 131 | X=1036 */
+    {0, 0xFB57}, /* Evento 132 | X=1041 */
+    {1, 0xFF11}, /* Evento 133 | X=1046 */
+    {1, 0xF79D}, /* Evento 134 | X=1047 */
+    {0, 0xFE23}, /* Evento 135 | X=1056 */
+    {1, 0xFA69}, /* Evento 136 | X=1058 */
+    {0, 0xFA69}, /* Evento 137 | X=1064 */
+    {1, 0xFB57}, /* Evento 138 | X=1070 */
+    {0, 0xF97A}, /* Evento 139 | X=1075 */
+    {1, 0xFB57}, /* Evento 140 | X=1082 */
+    {0, 0xF97A}, /* Evento 141 | X=1087 */
+    {1, 0xFB57}, /* Evento 142 | X=1094 */
+    {0, 0xF97A}, /* Evento 143 | X=1099 */
+    {1, 0xFA69}, /* Evento 144 | X=1106 */
+    {0, 0xFB57}, /* Evento 145 | X=1112 */
+    {1, 0xFB57}, /* Evento 146 | X=1117 */
+    {0, 0xF97A}, /* Evento 147 | X=1122 */
+    {1, 0xF97A}, /* Evento 148 | X=1129 */
 };
 
-static const uint8_t ngc_cmp_sync_steps[128] = {
-    /* === PRIMERA VUELTA (0 - 360 grados) === */
-    0, /* Paso   0 | Diente  1 | X= 315 | CKP=0 */
-    0, /* Paso   1 | Diente  1 | X= 322 | CKP=1 */
-    0, /* Paso   2 | Diente  2 | X= 326 | CKP=0 */
-    0, /* Paso   3 | Diente  2 | X= 333 | CKP=1 */
-    1, /* Paso   4 | Diente  3 | X= 339 | CKP=0 */
-    1, /* Paso   5 | Diente  3 | X= 345 | CKP=1 */
-    0, /* Paso   6 | Diente  4 | X= 351 | CKP=0 */
-    0, /* Paso   7 | Diente  4 | X= 357 | CKP=1 */
-    1, /* Paso   8 | Diente  5 | X= 363 | CKP=0 */
-    1, /* Paso   9 | Diente  5 | X= 370 | CKP=1 */
-    0, /* Paso  10 | Diente  6 | X= 374 | CKP=0 */
-    0, /* Paso  11 | Diente  6 | X= 381 | CKP=1 */
-    0, /* Paso  12 | Diente  7 | X= 387 | CKP=0 */
-    0, /* Paso  13 | Diente  7 | X= 393 | CKP=1 */
-    0, /* Paso  14 | Diente  8 | X= 398 | CKP=0 */
-    0, /* Paso  15 | Diente  8 | X= 405 | CKP=1 */
-    0, /* Paso  16 | Diente  9 | X= 410 | CKP=0 */
-    0, /* Paso  17 | Diente  9 | X= 416 | CKP=1 */
-    0, /* Paso  18 | Diente 10 | X= 421 | CKP=0 */
-    0, /* Paso  19 | Diente 10 | X= 427 | CKP=1 */
-    0, /* Paso  20 | Diente 11 | X= 433 | CKP=0 */
-    0, /* Paso  21 | Diente 11 | X= 439 | CKP=1 */
-    0, /* Paso  22 | Diente 12 | X= 444 | CKP=0 */
-    0, /* Paso  23 | Diente 12 | X= 450 | CKP=1 */
-    0, /* Paso  24 | Diente 13 | X= 456 | CKP=0 */
-    0, /* Paso  25 | Diente 13 | X= 463 | CKP=1 */
-    0, /* Paso  26 | Diente 14 | X= 471 | CKP=0 */
-    0, /* Paso  27 | Diente 14 | X= 473 | CKP=1 */
-    1, /* Paso  28 | Diente 15 | X= 479 | CKP=0 */
-    1, /* Paso  29 | Diente 15 | X= 485 | CKP=1 */
-    0, /* Paso  30 | Diente 16 | X= 491 | CKP=0 */
-    0, /* Paso  31 | Diente 16 | X= 520 | CKP=1 */
-    1, /* Paso  32 | Diente 17 | X= 526 | CKP=0 */
-    1, /* Paso  33 | Diente 17 | X= 533 | CKP=1 */
-    0, /* Paso  34 | Diente 18 | X= 538 | CKP=0 */
-    0, /* Paso  35 | Diente 18 | X= 545 | CKP=1 */
-    0, /* Paso  36 | Diente 19 | X= 550 | CKP=0 */
-    0, /* Paso  37 | Diente 19 | X= 556 | CKP=1 */
-    0, /* Paso  38 | Diente 20 | X= 561 | CKP=0 */
-    0, /* Paso  39 | Diente 20 | X= 567 | CKP=1 */
-    0, /* Paso  40 | Diente 21 | X= 573 | CKP=0 */
-    0, /* Paso  41 | Diente 21 | X= 579 | CKP=1 */
-    0, /* Paso  42 | Diente 22 | X= 584 | CKP=0 */
-    0, /* Paso  43 | Diente 22 | X= 590 | CKP=1 */
-    0, /* Paso  44 | Diente 23 | X= 596 | CKP=0 */
-    0, /* Paso  45 | Diente 23 | X= 603 | CKP=1 */
-    0, /* Paso  46 | Diente 24 | X= 607 | CKP=0 */
-    1, /* Paso  47 | Diente 24 | X= 613 | CKP=1 */
-    1, /* Paso  48 | Diente 25 | X= 619 | CKP=0 */
-    1, /* Paso  49 | Diente 25 | X= 624 | CKP=1 */
-    0, /* Paso  50 | Diente 26 | X= 633 | CKP=0 */
-    0, /* Paso  51 | Diente 26 | X= 637 | CKP=1 */
-    1, /* Paso  52 | Diente 27 | X= 643 | CKP=0 */
-    1, /* Paso  53 | Diente 27 | X= 649 | CKP=1 */
-    0, /* Paso  54 | Diente 28 | X= 654 | CKP=0 */
-    0, /* Paso  55 | Diente 28 | X= 661 | CKP=1 */
-    0, /* Paso  56 | Diente 29 | X= 666 | CKP=0 */
-    0, /* Paso  57 | Diente 29 | X= 672 | CKP=1 */
-    0, /* Paso  58 | Diente 30 | X= 678 | CKP=0 */
-    0, /* Paso  59 | Diente 30 | X= 685 | CKP=1 */
-    0, /* Paso  60 | Diente 31 | X= 690 | CKP=0 */
-    0, /* Paso  61 | Diente 31 | X= 696 | CKP=1 */
-    0, /* Paso  62 | Diente 32 | X= 701 | CKP=0 */
-    0, /* Paso  63 | Diente 32 | X= 707 | CKP=1 */
-
-    /* === SEGUNDA VUELTA (360 - 720 grados) === */
-    0, /* Paso  64 | Diente 33 | X= 736 | CKP=0 */
-    0, /* Paso  65 | Diente 33 | X= 742 | CKP=1 */
-    0, /* Paso  66 | Diente 34 | X= 747 | CKP=0 */
-    1, /* Paso  67 | Diente 34 | X= 754 | CKP=1 */
-    1, /* Paso  68 | Diente 35 | X= 759 | CKP=0 */
-    1, /* Paso  69 | Diente 35 | X= 764 | CKP=1 */
-    0, /* Paso  70 | Diente 36 | X= 770 | CKP=0 */
-    0, /* Paso  71 | Diente 36 | X= 777 | CKP=1 */
-    0, /* Paso  72 | Diente 37 | X= 783 | CKP=0 */
-    0, /* Paso  73 | Diente 37 | X= 788 | CKP=1 */
-    0, /* Paso  74 | Diente 38 | X= 794 | CKP=0 */
-    0, /* Paso  75 | Diente 38 | X= 800 | CKP=1 */
-    0, /* Paso  76 | Diente 39 | X= 806 | CKP=0 */
-    0, /* Paso  77 | Diente 39 | X= 812 | CKP=1 */
-    0, /* Paso  78 | Diente 40 | X= 818 | CKP=0 */
-    0, /* Paso  79 | Diente 40 | X= 824 | CKP=1 */
-    0, /* Paso  80 | Diente 41 | X= 829 | CKP=0 */
-    0, /* Paso  81 | Diente 41 | X= 836 | CKP=1 */
-    0, /* Paso  82 | Diente 42 | X= 840 | CKP=0 */
-    0, /* Paso  83 | Diente 42 | X= 847 | CKP=1 */
-    0, /* Paso  84 | Diente 43 | X= 852 | CKP=0 */
-    0, /* Paso  85 | Diente 43 | X= 858 | CKP=1 */
-    0, /* Paso  86 | Diente 44 | X= 864 | CKP=0 */
-    0, /* Paso  87 | Diente 44 | X= 870 | CKP=1 */
-    0, /* Paso  88 | Diente 45 | X= 876 | CKP=0 */
-    0, /* Paso  89 | Diente 45 | X= 882 | CKP=1 */
-    0, /* Paso  90 | Diente 46 | X= 888 | CKP=0 */
-    1, /* Paso  91 | Diente 46 | X= 894 | CKP=1 */
-    1, /* Paso  92 | Diente 47 | X= 899 | CKP=0 */
-    1, /* Paso  93 | Diente 47 | X= 905 | CKP=1 */
-    0, /* Paso  94 | Diente 48 | X= 911 | CKP=0 */
-    1, /* Paso  95 | Diente 48 | X= 946 | CKP=1 */
-    1, /* Paso  96 | Diente 49 | X= 947 | CKP=0 */
-    1, /* Paso  97 | Diente 49 | X= 953 | CKP=1 */
-    0, /* Paso  98 | Diente 50 | X= 959 | CKP=0 */
-    0, /* Paso  99 | Diente 50 | X= 965 | CKP=1 */
-    0, /* Paso 100 | Diente 51 | X= 971 | CKP=0 */
-    0, /* Paso 101 | Diente 51 | X= 977 | CKP=1 */
-    0, /* Paso 102 | Diente 52 | X= 982 | CKP=0 */
-    0, /* Paso 103 | Diente 52 | X= 988 | CKP=1 */
-    0, /* Paso 104 | Diente 53 | X= 993 | CKP=0 */
-    0, /* Paso 105 | Diente 53 | X= 999 | CKP=1 */
-    0, /* Paso 106 | Diente 54 | X=1005 | CKP=0 */
-    0, /* Paso 107 | Diente 54 | X=1011 | CKP=1 */
-    0, /* Paso 108 | Diente 55 | X=1017 | CKP=0 */
-    0, /* Paso 109 | Diente 55 | X=1023 | CKP=1 */
-    0, /* Paso 110 | Diente 56 | X=1028 | CKP=0 */
-    0, /* Paso 111 | Diente 56 | X=1035 | CKP=1 */
-    1, /* Paso 112 | Diente 57 | X=1041 | CKP=0 */
-    1, /* Paso 113 | Diente 57 | X=1046 | CKP=1 */
-    0, /* Paso 114 | Diente 58 | X=1056 | CKP=0 */
-    0, /* Paso 115 | Diente 58 | X=1058 | CKP=1 */
-    0, /* Paso 116 | Diente 59 | X=1064 | CKP=0 */
-    0, /* Paso 117 | Diente 59 | X=1070 | CKP=1 */
-    0, /* Paso 118 | Diente 60 | X=1075 | CKP=0 */
-    0, /* Paso 119 | Diente 60 | X=1082 | CKP=1 */
-    0, /* Paso 120 | Diente 61 | X=1087 | CKP=0 */
-    0, /* Paso 121 | Diente 61 | X=1094 | CKP=1 */
-    0, /* Paso 122 | Diente 62 | X=1099 | CKP=0 */
-    0, /* Paso 123 | Diente 62 | X=1106 | CKP=1 */
-    0, /* Paso 124 | Diente 63 | X=1112 | CKP=0 */
-    0, /* Paso 125 | Diente 63 | X=1117 | CKP=1 */
-    0, /* Paso 126 | Diente 64 | X=1122 | CKP=0 */
-    0, /* Paso 127 | Diente 64 | X=1129 | CKP=1 */
+/* CMP: sincronizada posicion por posicion con CKP */
+static const uint8_t ngc_cmp_sync_steps[149] = {
+    0, /* Evento 0 | X=315 */
+    0, /* Evento 1 | X=322 */
+    0, /* Evento 2 | X=326 */
+    0, /* Evento 3 | X=333 */
+    1, /* Evento 4 | X=335 */
+    1, /* Evento 5 | X=339 */
+    1, /* Evento 6 | X=345 */
+    0, /* Evento 7 | X=346 */
+    0, /* Evento 8 | X=351 */
+    0, /* Evento 9 | X=357 */
+    1, /* Evento 10 | X=360 */
+    1, /* Evento 11 | X=363 */
+    1, /* Evento 12 | X=370 */
+    0, /* Evento 13 | X=371 */
+    0, /* Evento 14 | X=374 */
+    0, /* Evento 15 | X=381 */
+    0, /* Evento 16 | X=387 */
+    0, /* Evento 17 | X=393 */
+    0, /* Evento 18 | X=398 */
+    0, /* Evento 19 | X=405 */
+    0, /* Evento 20 | X=410 */
+    0, /* Evento 21 | X=416 */
+    0, /* Evento 22 | X=421 */
+    0, /* Evento 23 | X=427 */
+    0, /* Evento 24 | X=433 */
+    0, /* Evento 25 | X=439 */
+    0, /* Evento 26 | X=444 */
+    0, /* Evento 27 | X=450 */
+    0, /* Evento 28 | X=456 */
+    0, /* Evento 29 | X=463 */
+    0, /* Evento 30 | X=471 */
+    0, /* Evento 31 | X=473 */
+    1, /* Evento 32 | X=474 */
+    1, /* Evento 33 | X=479 */
+    1, /* Evento 34 | X=485 */
+    0, /* Evento 35 | X=486 */
+    0, /* Evento 36 | X=491 */
+    1, /* Evento 37 | X=500 */
+    0, /* Evento 38 | X=511 */
+    0, /* Evento 39 | X=520 */
+    1, /* Evento 40 | X=524 */
+    1, /* Evento 41 | X=526 */
+    1, /* Evento 42 | X=533 */
+    0, /* Evento 43 | X=536 */
+    0, /* Evento 44 | X=538 */
+    0, /* Evento 45 | X=545 */
+    0, /* Evento 46 | X=550 */
+    0, /* Evento 47 | X=556 */
+    0, /* Evento 48 | X=561 */
+    0, /* Evento 49 | X=567 */
+    0, /* Evento 50 | X=573 */
+    0, /* Evento 51 | X=579 */
+    0, /* Evento 52 | X=584 */
+    0, /* Evento 53 | X=590 */
+    0, /* Evento 54 | X=596 */
+    0, /* Evento 55 | X=603 */
+    0, /* Evento 56 | X=607 */
+    1, /* Evento 57 | X=613 */
+    1, /* Evento 58 | X=619 */
+    1, /* Evento 59 | X=624 */
+    0, /* Evento 60 | X=626 */
+    0, /* Evento 61 | X=633 */
+    0, /* Evento 62 | X=637 */
+    1, /* Evento 63 | X=640 */
+    1, /* Evento 64 | X=643 */
+    1, /* Evento 65 | X=649 */
+    0, /* Evento 66 | X=650 */
+    0, /* Evento 67 | X=654 */
+    0, /* Evento 68 | X=661 */
+    0, /* Evento 69 | X=666 */
+    0, /* Evento 70 | X=672 */
+    0, /* Evento 71 | X=678 */
+    0, /* Evento 72 | X=685 */
+    0, /* Evento 73 | X=690 */
+    0, /* Evento 74 | X=696 */
+    0, /* Evento 75 | X=701 */
+    0, /* Evento 76 | X=707 */
+    0, /* Evento 77 | X=736 */
+    0, /* Evento 78 | X=742 */
+    0, /* Evento 79 | X=747 */
+    1, /* Evento 80 | X=754 */
+    1, /* Evento 81 | X=759 */
+    1, /* Evento 82 | X=764 */
+    0, /* Evento 83 | X=765 */
+    0, /* Evento 84 | X=770 */
+    0, /* Evento 85 | X=777 */
+    0, /* Evento 86 | X=783 */
+    0, /* Evento 87 | X=788 */
+    0, /* Evento 88 | X=794 */
+    0, /* Evento 89 | X=800 */
+    0, /* Evento 90 | X=806 */
+    0, /* Evento 91 | X=812 */
+    0, /* Evento 92 | X=818 */
+    0, /* Evento 93 | X=824 */
+    0, /* Evento 94 | X=829 */
+    0, /* Evento 95 | X=836 */
+    0, /* Evento 96 | X=840 */
+    0, /* Evento 97 | X=847 */
+    0, /* Evento 98 | X=852 */
+    0, /* Evento 99 | X=858 */
+    0, /* Evento 100 | X=864 */
+    0, /* Evento 101 | X=870 */
+    0, /* Evento 102 | X=876 */
+    0, /* Evento 103 | X=882 */
+    0, /* Evento 104 | X=888 */
+    1, /* Evento 105 | X=894 */
+    1, /* Evento 106 | X=899 */
+    1, /* Evento 107 | X=905 */
+    0, /* Evento 108 | X=906 */
+    0, /* Evento 109 | X=911 */
+    1, /* Evento 110 | X=919 */
+    0, /* Evento 111 | X=930 */
+    1, /* Evento 112 | X=944 */
+    1, /* Evento 113 | X=946 */
+    1, /* Evento 114 | X=947 */
+    1, /* Evento 115 | X=953 */
+    0, /* Evento 116 | X=956 */
+    0, /* Evento 117 | X=959 */
+    0, /* Evento 118 | X=965 */
+    0, /* Evento 119 | X=971 */
+    0, /* Evento 120 | X=977 */
+    0, /* Evento 121 | X=982 */
+    0, /* Evento 122 | X=988 */
+    0, /* Evento 123 | X=993 */
+    0, /* Evento 124 | X=999 */
+    0, /* Evento 125 | X=1005 */
+    0, /* Evento 126 | X=1011 */
+    0, /* Evento 127 | X=1017 */
+    0, /* Evento 128 | X=1023 */
+    0, /* Evento 129 | X=1028 */
+    0, /* Evento 130 | X=1035 */
+    1, /* Evento 131 | X=1036 */
+    1, /* Evento 132 | X=1041 */
+    1, /* Evento 133 | X=1046 */
+    0, /* Evento 134 | X=1047 */
+    0, /* Evento 135 | X=1056 */
+    0, /* Evento 136 | X=1058 */
+    0, /* Evento 137 | X=1064 */
+    0, /* Evento 138 | X=1070 */
+    0, /* Evento 139 | X=1075 */
+    0, /* Evento 140 | X=1082 */
+    0, /* Evento 141 | X=1087 */
+    0, /* Evento 142 | X=1094 */
+    0, /* Evento 143 | X=1099 */
+    0, /* Evento 144 | X=1106 */
+    0, /* Evento 145 | X=1112 */
+    0, /* Evento 146 | X=1117 */
+    0, /* Evento 147 | X=1122 */
+    0, /* Evento 148 | X=1129 */
 };
+
+#define NGC_CKP_STEP_COUNT 149
+#define NGC_CMP_STEP_COUNT 149
+

@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CKP CMP Analyzer - Revision V1.4</title>
+<title>CKP CMP Analyzer - Revision V1.5</title>
 <style>
+*{box-sizing:border-box}
 body{font-family:Arial;background:#151922;color:#eee;margin:20px}
 h1{color:#55baff}
-.panel{background:#222936;padding:15px;border-radius:9px;margin-bottom:15px}
-canvas{width:100%;background:#111;border:1px solid #555}
+.panel{background:#222936;padding:15px;border-radius:9px;margin-bottom:15px;overflow-x:auto}
+canvas{max-width:100%;height:auto;display:block;background:#111;border:1px solid #555;cursor:crosshair}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{padding:8px;border-bottom:1px solid #444;text-align:left}
 th{background:#303b4b;position:sticky;top:0}
@@ -16,27 +17,46 @@ tr:hover{background:#354258;cursor:pointer}
 tr.selected{background:#465775}
 input,select,button{padding:9px;margin:4px;border-radius:5px;border:0}
 button{background:#1685d5;color:white;cursor:pointer}
+button:hover{filter:brightness(1.1)}
+.btn-add{background:#28a745}
+.btn-del{background:#d9534f}
+.btn-accept-all{background:#20c997;color:#111;font-weight:bold}
 .false{color:#ff7777}
 .correct{color:#64df91}
 .doubt{color:#ffca65}
 .tablebox{max-height:450px;overflow:auto}
+.hud{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;font-size:13px;color:#bbb}
+.coords{font-family:monospace;background:#111;color:#64df91;padding:5px 10px;border-radius:4px;font-size:14px}
 </style>
 </head>
 <body>
-<h1>CKP / CMP SIGNAL ANALYZER V1.4</h1>
-<p>Revision manual de flancos detectados</p>
+<h1>CKP / CMP SIGNAL ANALYZER V1.5</h1>
+<p>Revision manual e interactiva de flancos detectados</p>
 <div class="panel">
-<h3>Imagen original y detecciones</h3>
+<div class="hud">
+<span><b>Clic:</b> seleccionar | <b>Arrastrar linea:</b> mover X | <b>Doble clic en banda CKP/CMP:</b> agregar flanco</span>
+<span class="coords" id="mouseCoords">X: --- | Y: ---</span>
+</div>
 <canvas id="wave"></canvas>
 </div>
 <div class="panel">
 <h3>Editar flanco seleccionado</h3>
-<div id="selected">Selecciona un flanco de la tabla.</div>
+<div id="selected">Selecciona un flanco de la tabla o haz clic sobre una linea en la imagen.</div>
 Posicion X: <input id="editX" type="number">
 Estado: <select id="editState"><option value="0">0</option><option value="1">1</option></select>
 Revision: <select id="editReview"><option>PENDIENTE</option><option>CORRECTA</option><option>DUDOSA</option><option>FALSA</option></select>
 <button onclick="applyEdit()">Aplicar cambios</button>
+<button class="btn-del" onclick="deleteSelected()">Eliminar flanco</button>
+<hr style="border-color:#333;margin:12px 0">
+<b>Agregar flanco manual:</b> Señal: <select id="newSignal"><option value="CKP">CKP</option><option value="CMP">CMP</option></select>
+X: <input id="newX" type="number" placeholder="ej. 940" style="width:90px">
+Estado: <select id="newState"><option value="1">1</option><option value="0">0</option></select>
+<button class="btn-add" onclick="addManualEdge()">+ Agregar flanco</button>
+<div style="float:right">
+<button class="btn-accept-all" onclick="acceptAllPending()">Aceptar todas las señales</button>
 <button onclick="downloadCSV()">Descargar CSV revisado</button>
+</div>
+<div style="clear:both"></div>
 </div>
 <div class="panel">
 <h3>Tabla de flancos</h3>
@@ -51,218 +71,213 @@ Filtrar: <select id="filter" onchange="renderTable()"><option>TODOS</option><opt
 const edges=[
 {"signal":"CKP","index":0,"x":98,"state":1,"review":"PENDIENTE"},
 {"signal":"CKP","index":1,"x":104,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":2,"x":110,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":2,"x":109,"state":1,"review":"PENDIENTE"},
 {"signal":"CKP","index":3,"x":116,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":4,"x":123,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":4,"x":122,"state":1,"review":"PENDIENTE"},
 {"signal":"CKP","index":5,"x":128,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":6,"x":134,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":7,"x":139,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":6,"x":133,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":7,"x":142,"state":0,"review":"PENDIENTE"},
 {"signal":"CKP","index":8,"x":145,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":9,"x":151,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":9,"x":154,"state":0,"review":"PENDIENTE"},
 {"signal":"CKP","index":10,"x":156,"state":1,"review":"PENDIENTE"},
 {"signal":"CKP","index":11,"x":164,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":12,"x":169,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":12,"x":168,"state":1,"review":"PENDIENTE"},
 {"signal":"CKP","index":13,"x":174,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":14,"x":180,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":15,"x":186,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":14,"x":179,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":15,"x":185,"state":0,"review":"PENDIENTE"},
 {"signal":"CKP","index":16,"x":192,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":17,"x":198,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":18,"x":204,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":17,"x":197,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":18,"x":203,"state":1,"review":"PENDIENTE"},
 {"signal":"CKP","index":19,"x":211,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":20,"x":216,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":21,"x":222,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":22,"x":228,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":23,"x":233,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":20,"x":215,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":21,"x":221,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":22,"x":227,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":23,"x":235,"state":0,"review":"PENDIENTE"},
 {"signal":"CKP","index":24,"x":240,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":25,"x":245,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":26,"x":252,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":25,"x":248,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":26,"x":251,"state":1,"review":"PENDIENTE"},
 {"signal":"CKP","index":27,"x":260,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":28,"x":264,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":29,"x":269,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":30,"x":276,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":28,"x":263,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":29,"x":268,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":30,"x":275,"state":1,"review":"PENDIENTE"},
 {"signal":"CKP","index":31,"x":280,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":32,"x":287,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":33,"x":315,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":34,"x":322,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":35,"x":326,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":32,"x":286,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":33,"x":314,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":34,"x":321,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":35,"x":328,"state":0,"review":"PENDIENTE"},
 {"signal":"CKP","index":36,"x":333,"state":1,"review":"PENDIENTE"},
 {"signal":"CKP","index":37,"x":339,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":38,"x":345,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":38,"x":344,"state":1,"review":"PENDIENTE"},
 {"signal":"CKP","index":39,"x":351,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":40,"x":357,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":41,"x":363,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":42,"x":370,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":40,"x":356,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":41,"x":362,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":42,"x":369,"state":1,"review":"PENDIENTE"},
 {"signal":"CKP","index":43,"x":374,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":44,"x":381,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":44,"x":380,"state":1,"review":"PENDIENTE"},
 {"signal":"CKP","index":45,"x":387,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":46,"x":393,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":46,"x":392,"state":1,"review":"PENDIENTE"},
 {"signal":"CKP","index":47,"x":398,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":48,"x":405,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":49,"x":410,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":48,"x":403,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":49,"x":409,"state":0,"review":"PENDIENTE"},
 {"signal":"CKP","index":50,"x":416,"state":1,"review":"PENDIENTE"},
 {"signal":"CKP","index":51,"x":421,"state":0,"review":"PENDIENTE"},
 {"signal":"CKP","index":52,"x":427,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":53,"x":433,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":54,"x":439,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":53,"x":435,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":54,"x":438,"state":1,"review":"PENDIENTE"},
 {"signal":"CKP","index":55,"x":444,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":56,"x":450,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":56,"x":449,"state":1,"review":"PENDIENTE"},
 {"signal":"CKP","index":57,"x":456,"state":0,"review":"PENDIENTE"},
 {"signal":"CKP","index":58,"x":463,"state":1,"review":"PENDIENTE"},
 {"signal":"CKP","index":59,"x":471,"state":0,"review":"PENDIENTE"},
 {"signal":"CKP","index":60,"x":473,"state":1,"review":"PENDIENTE"},
 {"signal":"CKP","index":61,"x":479,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":62,"x":485,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":62,"x":484,"state":1,"review":"PENDIENTE"},
 {"signal":"CKP","index":63,"x":491,"state":0,"review":"PENDIENTE"},
 {"signal":"CKP","index":64,"x":520,"state":1,"review":"PENDIENTE"},
 {"signal":"CKP","index":65,"x":526,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":66,"x":533,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":66,"x":532,"state":1,"review":"PENDIENTE"},
 {"signal":"CKP","index":67,"x":538,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":68,"x":545,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":68,"x":544,"state":1,"review":"PENDIENTE"},
 {"signal":"CKP","index":69,"x":550,"state":0,"review":"PENDIENTE"},
 {"signal":"CKP","index":70,"x":556,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":71,"x":561,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":72,"x":567,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":73,"x":573,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":74,"x":579,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":75,"x":584,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":76,"x":590,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":77,"x":596,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":78,"x":603,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":79,"x":607,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":80,"x":613,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":81,"x":619,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":82,"x":624,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":83,"x":633,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":84,"x":637,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":85,"x":643,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":86,"x":649,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":87,"x":654,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":88,"x":661,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":89,"x":666,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":90,"x":672,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":91,"x":678,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":92,"x":685,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":93,"x":690,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":94,"x":696,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":95,"x":701,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":96,"x":707,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":97,"x":736,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":98,"x":742,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":99,"x":747,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":100,"x":754,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":101,"x":759,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":102,"x":764,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":103,"x":770,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":104,"x":777,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":105,"x":783,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":106,"x":788,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":107,"x":794,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":108,"x":800,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":109,"x":806,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":110,"x":812,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":111,"x":818,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":112,"x":824,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":113,"x":829,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":114,"x":836,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":115,"x":840,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":116,"x":847,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":117,"x":852,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":118,"x":858,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":119,"x":864,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":120,"x":870,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":121,"x":876,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":122,"x":882,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":123,"x":888,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":124,"x":894,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":125,"x":899,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":126,"x":905,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":127,"x":911,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":128,"x":946,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":129,"x":947,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":130,"x":953,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":131,"x":959,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":132,"x":965,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":133,"x":971,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":134,"x":977,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":135,"x":982,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":136,"x":988,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":137,"x":993,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":138,"x":999,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":139,"x":1005,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":140,"x":1011,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":141,"x":1017,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":142,"x":1023,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":143,"x":1028,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":144,"x":1035,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":145,"x":1041,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":146,"x":1046,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":147,"x":1056,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":148,"x":1058,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":149,"x":1064,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":150,"x":1070,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":151,"x":1075,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":152,"x":1082,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":153,"x":1087,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":154,"x":1094,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":155,"x":1099,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":156,"x":1106,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":157,"x":1112,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":158,"x":1117,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":159,"x":1122,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":160,"x":1129,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":161,"x":1152,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":162,"x":1153,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":163,"x":1154,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":164,"x":1164,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":165,"x":1166,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":0,"x":31,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":1,"x":32,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":2,"x":48,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":3,"x":51,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":4,"x":102,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":5,"x":113,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":6,"x":191,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":7,"x":192,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":8,"x":193,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":9,"x":205,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":10,"x":335,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":11,"x":346,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":12,"x":360,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":13,"x":371,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":14,"x":474,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":15,"x":486,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":16,"x":500,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":17,"x":511,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":18,"x":524,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":19,"x":536,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":20,"x":613,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":21,"x":614,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":22,"x":615,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":23,"x":626,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":24,"x":640,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":25,"x":650,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":26,"x":754,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":27,"x":765,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":28,"x":841,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":29,"x":859,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":30,"x":862,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":31,"x":890,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":32,"x":894,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":33,"x":906,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":34,"x":919,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":35,"x":930,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":36,"x":938,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":37,"x":939,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":38,"x":944,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":39,"x":956,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":40,"x":1036,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":41,"x":1047,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":71,"x":573,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":72,"x":578,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":73,"x":584,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":74,"x":589,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":75,"x":596,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":76,"x":603,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":77,"x":607,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":78,"x":613,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":79,"x":619,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":80,"x":624,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":81,"x":633,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":82,"x":636,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":83,"x":643,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":84,"x":648,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":85,"x":654,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":86,"x":661,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":87,"x":666,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":88,"x":672,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":89,"x":678,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":90,"x":684,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":91,"x":690,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":92,"x":695,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":93,"x":701,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":94,"x":707,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":95,"x":736,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":96,"x":741,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":97,"x":746,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":98,"x":753,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":99,"x":757,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":100,"x":763,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":101,"x":769,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":102,"x":776,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":103,"x":783,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":104,"x":787,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":105,"x":794,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":106,"x":800,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":107,"x":805,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":108,"x":812,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":109,"x":817,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":110,"x":823,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":111,"x":829,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":112,"x":834,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":113,"x":840,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":114,"x":846,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":115,"x":852,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":116,"x":858,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":117,"x":864,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":118,"x":868,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":119,"x":876,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":120,"x":881,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":121,"x":887,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":122,"x":893,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":123,"x":899,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":124,"x":904,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":125,"x":911,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":126,"x":946,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":127,"x":948,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":128,"x":953,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":129,"x":959,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":130,"x":964,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":131,"x":970,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":132,"x":976,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":133,"x":982,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":134,"x":987,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":135,"x":993,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":136,"x":998,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":137,"x":1007,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":138,"x":1010,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":139,"x":1017,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":140,"x":1022,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":141,"x":1028,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":142,"x":1034,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":143,"x":1040,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":144,"x":1046,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":145,"x":1056,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":146,"x":1058,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":147,"x":1064,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":148,"x":1069,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":149,"x":1078,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":150,"x":1081,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":151,"x":1087,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":152,"x":1092,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":153,"x":1099,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":154,"x":1105,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":155,"x":1112,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":156,"x":1116,"state":1,"review":"PENDIENTE"},
+{"signal":"CKP","index":157,"x":1125,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":158,"x":1128,"state":1,"review":"PENDIENTE"},
+{"signal":"CMP","index":0,"x":102,"state":1,"review":"PENDIENTE"},
+{"signal":"CMP","index":1,"x":113,"state":0,"review":"PENDIENTE"},
+{"signal":"CMP","index":2,"x":193,"state":1,"review":"PENDIENTE"},
+{"signal":"CMP","index":3,"x":205,"state":0,"review":"PENDIENTE"},
+{"signal":"CMP","index":4,"x":335,"state":1,"review":"PENDIENTE"},
+{"signal":"CMP","index":5,"x":346,"state":0,"review":"PENDIENTE"},
+{"signal":"CMP","index":6,"x":360,"state":1,"review":"PENDIENTE"},
+{"signal":"CMP","index":7,"x":371,"state":0,"review":"PENDIENTE"},
+{"signal":"CMP","index":8,"x":475,"state":1,"review":"PENDIENTE"},
+{"signal":"CMP","index":9,"x":486,"state":0,"review":"PENDIENTE"},
+{"signal":"CMP","index":10,"x":500,"state":1,"review":"PENDIENTE"},
+{"signal":"CMP","index":11,"x":513,"state":0,"review":"PENDIENTE"},
+{"signal":"CMP","index":12,"x":523,"state":1,"review":"PENDIENTE"},
+{"signal":"CMP","index":13,"x":536,"state":0,"review":"PENDIENTE"},
+{"signal":"CMP","index":14,"x":615,"state":1,"review":"PENDIENTE"},
+{"signal":"CMP","index":15,"x":625,"state":0,"review":"PENDIENTE"},
+{"signal":"CMP","index":16,"x":640,"state":1,"review":"PENDIENTE"},
+{"signal":"CMP","index":17,"x":652,"state":0,"review":"PENDIENTE"},
+{"signal":"CMP","index":18,"x":753,"state":1,"review":"PENDIENTE"},
+{"signal":"CMP","index":19,"x":765,"state":0,"review":"PENDIENTE"},
+{"signal":"CMP","index":20,"x":841,"state":1,"review":"PENDIENTE"},
+{"signal":"CMP","index":21,"x":859,"state":0,"review":"PENDIENTE"},
+{"signal":"CMP","index":22,"x":862,"state":1,"review":"PENDIENTE"},
+{"signal":"CMP","index":23,"x":889,"state":0,"review":"PENDIENTE"},
+{"signal":"CMP","index":24,"x":894,"state":1,"review":"PENDIENTE"},
+{"signal":"CMP","index":25,"x":905,"state":0,"review":"PENDIENTE"},
+{"signal":"CMP","index":26,"x":918,"state":1,"review":"PENDIENTE"},
+{"signal":"CMP","index":27,"x":932,"state":0,"review":"PENDIENTE"},
+{"signal":"CMP","index":28,"x":943,"state":1,"review":"PENDIENTE"},
+{"signal":"CMP","index":29,"x":956,"state":0,"review":"PENDIENTE"},
+{"signal":"CMP","index":30,"x":1036,"state":1,"review":"PENDIENTE"},
+{"signal":"CMP","index":31,"x":1047,"state":0,"review":"PENDIENTE"},
 ];
 let selected=-1;
+let isDragging=false;
 const img=new Image();
 img.src='ngc4.jpg';
 const canvas=document.getElementById('wave');
 const ctx=canvas.getContext('2d');
+function reindexEdges(keepRef){
+ edges.sort((a,b)=>{
+  if(a.signal!==b.signal)return a.signal==='CKP'?-1:1;
+  return a.x-b.x;
+ });
+ let ckpIdx=0,cmpIdx=0;
+ edges.forEach(e=>{
+  e.index=(e.signal==='CKP')?ckpIdx++:cmpIdx++;
+ });
+ if(keepRef)selected=edges.indexOf(keepRef);
+}
 function draw(){
  if(!img.complete||!img.naturalWidth)return;
  canvas.width=img.naturalWidth;
@@ -271,18 +286,89 @@ function draw(){
  edges.forEach((e,i)=>{
   ctx.beginPath();
   ctx.strokeStyle=e.signal==='CKP'?'#ff3030':'#258cff';
-  ctx.lineWidth=i===selected?3:1;
+  ctx.lineWidth=i===selected?3:1.5;
   let y1=e.signal==='CKP'?300:150;
   let y2=e.signal==='CKP'?425:280;
   ctx.moveTo(e.x,y1);ctx.lineTo(e.x,y2);ctx.stroke();
   if(i===selected){
-   ctx.fillStyle='#ffff00';ctx.fillRect(e.x-3,y1,6,y2-y1);
+   ctx.fillStyle='rgba(255,255,0,0.45)';ctx.fillRect(e.x-3,y1,6,y2-y1);
   }
  });
 }
 img.onload=draw;
+function getCanvasCoords(evt){
+ const rect=canvas.getBoundingClientRect();
+ const scaleX=canvas.width/rect.width;
+ const scaleY=canvas.height/rect.height;
+ return {
+  x:Math.round((evt.clientX-rect.left)*scaleX),
+  y:Math.round((evt.clientY-rect.top)*scaleY)
+ };
+}
+function findEdgeAt(pos){
+ let best=-1,bestDist=8;
+ edges.forEach((e,i)=>{
+  let y1=e.signal==='CKP'?290:140;
+  let y2=e.signal==='CKP'?435:290;
+  if(pos.y>=y1&&pos.y<=y2){
+   let d=Math.abs(pos.x-e.x);
+   if(d<=bestDist){bestDist=d;best=i;}
+  }
+ });
+ return best;
+}
+canvas.addEventListener('mousedown',evt=>{
+ if(!canvas.width)return;
+ const pos=getCanvasCoords(evt);
+ const hit=findEdgeAt(pos);
+ if(hit>=0){
+  selectEdge(hit);
+  isDragging=true;
+ }
+});
+canvas.addEventListener('mousemove',evt=>{
+ if(!canvas.width)return;
+ const pos=getCanvasCoords(evt);
+ document.getElementById('mouseCoords').textContent='X: '+pos.x+' | Y: '+pos.y;
+ if(isDragging&&selected>=0){
+  const clampedX=Math.max(0,Math.min(canvas.width-1,pos.x));
+  edges[selected].x=clampedX;
+  document.getElementById('editX').value=clampedX;
+  draw();
+ }else{
+  canvas.style.cursor=findEdgeAt(pos)>=0?'ew-resize':'crosshair';
+ }
+});
+window.addEventListener('mouseup',()=>{
+ if(isDragging&&selected>=0){
+  isDragging=false;
+  const ref=edges[selected];
+  reindexEdges(ref);
+  selectEdge(selected);
+ }
+});
+canvas.addEventListener('dblclick',evt=>{
+ if(!canvas.width)return;
+ const pos=getCanvasCoords(evt);
+ let sig=null;
+ if(pos.y>=295&&pos.y<=435)sig='CKP';
+ else if(pos.y>=140&&pos.y<=285)sig='CMP';
+ if(!sig)return;
+ const sameSig=edges.filter(e=>e.signal===sig&&e.x<pos.x);
+ const prev=sameSig.length?sameSig[sameSig.length-1]:null;
+ const nextState=prev?(prev.state===1?0:1):1;
+ const newObj={signal:sig,index:0,x:pos.x,state:nextState,review:'CORRECTA'};
+ edges.push(newObj);
+ reindexEdges(newObj);
+ selectEdge(selected);
+});
 function selectEdge(i){
- selected=i;let e=edges[i];
+ selected=i;
+ if(i<0){
+  document.getElementById('selected').textContent='Selecciona un flanco de la tabla.';
+  renderTable();draw();return;
+ }
+ let e=edges[i];
  document.getElementById('selected').textContent='Seleccionado: '+e.signal+' - Flanco '+e.index;
  document.getElementById('editX').value=e.x;
  document.getElementById('editState').value=e.state;
@@ -293,28 +379,63 @@ function applyEdit(){
  if(selected<0)return;
  let x=Number(document.getElementById('editX').value);
  if(!Number.isInteger(x)||x<0||x>=canvas.width){alert('Posicion X invalida');return;}
- edges[selected].x=x;
- edges[selected].state=Number(document.getElementById('editState').value);
- edges[selected].review=document.getElementById('editReview').value;
- renderTable();draw();
+ const ref=edges[selected];
+ ref.x=x;
+ ref.state=Number(document.getElementById('editState').value);
+ ref.review=document.getElementById('editReview').value;
+ reindexEdges(ref);
+ selectEdge(selected);
+}
+function addManualEdge(){
+ const sig=document.getElementById('newSignal').value;
+ const x=Number(document.getElementById('newX').value);
+ const st=Number(document.getElementById('newState').value);
+ if(!Number.isInteger(x)||x<0||(canvas.width&&x>=canvas.width)){alert('Posicion X invalida');return;}
+ const newObj={signal:sig,index:0,x:x,state:st,review:'CORRECTA'};
+ edges.push(newObj);
+ reindexEdges(newObj);
+ selectEdge(selected);
+}
+function deleteSelected(){
+ if(selected<0)return;
+ edges.splice(selected,1);
+ reindexEdges(null);
+ selectEdge(-1);
+}
+function acceptAllPending(){
+ edges.forEach(e=>{
+  if(e.review==='PENDIENTE')e.review='CORRECTA';
+ });
+ if(selected>=0)document.getElementById('editReview').value=edges[selected].review;
+ renderTable();
 }
 function renderTable(){
  let filter=document.getElementById('filter').value;
- let html='';
+ let tbody=document.getElementById('rows');
+ tbody.innerHTML='';
  let shown=0;
  edges.forEach((e,i)=>{
   if(filter!=='TODOS'&&e.signal!==filter)return;
   shown++;
+  let tr=document.createElement('tr');
+  if(i===selected)tr.className='selected';
+  tr.onclick=()=>selectEdge(i);
   let cls=e.review==='CORRECTA'?'correct':e.review==='FALSA'?'false':e.review==='DUDOSA'?'doubt':'';
-  html+=`<tr class="${i===selected?'selected':''}" onclick="selectEdge(${i})"><td>${e.signal}</td><td>${e.index}</td><td>${e.x}</td><td>${e.state}</td><td class="${cls}">${e.review}</td></tr>`;
+  [e.signal,e.index,e.x,e.state,e.review].forEach((val,col)=>{
+   let td=document.createElement('td');
+   if(col===4&&cls)td.className=cls;
+   td.textContent=val;
+   tr.appendChild(td);
+  });
+  tbody.appendChild(tr);
  });
- document.getElementById('rows').innerHTML=html;
  document.getElementById('counts').textContent='Mostrando '+shown+' de '+edges.length+' flancos';
 }
 function downloadCSV(){
+ reindexEdges(selected>=0?edges[selected]:null);
  let csv='SENAL;FLANCO;X_PIXEL;ESTADO;REVISION\n';
  edges.forEach(e=>{
-  csv+=`${e.signal};${e.index};${e.x};${e.state};${e.review}\n`;
+  csv+=e.signal+';'+e.index+';'+e.x+';'+e.state+';'+e.review+'\n';
  });
  let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});
  let url=URL.createObjectURL(blob);

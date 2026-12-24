@@ -1,9 +1,9 @@
-
 #define STB_IMAGE_IMPLEMENTATION
 #include "stb_image.h"
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdint.h>
 #include "image_reader.h"
 
 int image_load(
@@ -51,6 +51,8 @@ void image_scan_channels(
     int x, y;
     int red_count = 0;
     int blue_count = 0;
+    int yellow_count = 0;
+    int green_count = 0;
 
     if (image == NULL || image->pixels == NULL)
         return;
@@ -66,15 +68,23 @@ void image_scan_channels(
             uint8_t g = image->pixels[index + 1];
             uint8_t b = image->pixels[index + 2];
 
-            /* CKP: ROJO */
+            /* CKP: ROJO (Original) */
             if (r > 130 && g < 150 && b < 160)
                 red_count++;
 
-            /* CMP: AZUL */
+            /* CMP: AZUL (Original) */
             if (b > 100 &&
                 b > r * 1.25 &&
                 b > g * 1.15)
                 blue_count++;
+
+            /* CANAL AMARILLO (FNIRSI CH1) */
+            if (r > 150 && g > 150 && b < 100)
+                yellow_count++;
+
+            /* CANAL VERDE (FNIRSI CH2) */
+            if (g > 150 && r < 100 && b < 100)
+                green_count++;
         }
     }
 
@@ -84,8 +94,8 @@ void image_scan_channels(
            image->width,
            image->height);
 
-    printf("CKP red pixels: %d\n", red_count);
-    printf("CMP blue pixels: %d\n", blue_count);
-
-    printf("Green channel: IGNORED\n");
+    printf("Red pixels (CKP):    %d\n", red_count);
+    printf("Blue pixels (CMP):   %d\n", blue_count);
+    printf("Yellow pixels (CH1): %d\n", yellow_count);
+    printf("Green pixels (CH2):  %d\n", green_count);
 }

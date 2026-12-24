@@ -49,7 +49,7 @@ Revision: <select id="editReview"><option>PENDIENTE</option><option>CORRECTA</op
 <button class="btn-del" onclick="deleteSelected()">Eliminar flanco</button>
 <hr style="border-color:#333;margin:12px 0">
 <b>Agregar flanco manual:</b> Señal: <select id="newSignal"><option value="CKP">CKP</option><option value="CMP">CMP</option></select>
-X: <input id="newX" type="number" placeholder="ej. 940" style="width:90px">
+X: <input id="newX" type="number" placeholder="ej. 300" style="width:90px">
 Estado: <select id="newState"><option value="1">1</option><option value="0">0</option></select>
 <button class="btn-add" onclick="addManualEdge()">+ Agregar flanco</button>
 <div style="float:right">
@@ -69,197 +69,7 @@ Filtrar: <select id="filter" onchange="renderTable()"><option>TODOS</option><opt
 </table></div></div>
 <script>
 const edges=[
-{"signal":"CKP","index":0,"x":98,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":1,"x":104,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":2,"x":109,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":3,"x":116,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":4,"x":122,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":5,"x":128,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":6,"x":133,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":7,"x":142,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":8,"x":145,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":9,"x":154,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":10,"x":156,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":11,"x":164,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":12,"x":168,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":13,"x":174,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":14,"x":179,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":15,"x":185,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":16,"x":192,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":17,"x":197,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":18,"x":203,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":19,"x":211,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":20,"x":215,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":21,"x":221,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":22,"x":227,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":23,"x":235,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":24,"x":240,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":25,"x":248,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":26,"x":251,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":27,"x":260,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":28,"x":263,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":29,"x":268,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":30,"x":275,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":31,"x":280,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":32,"x":286,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":33,"x":314,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":34,"x":321,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":35,"x":328,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":36,"x":333,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":37,"x":339,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":38,"x":344,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":39,"x":351,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":40,"x":356,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":41,"x":362,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":42,"x":369,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":43,"x":374,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":44,"x":380,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":45,"x":387,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":46,"x":392,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":47,"x":398,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":48,"x":403,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":49,"x":409,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":50,"x":416,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":51,"x":421,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":52,"x":427,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":53,"x":435,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":54,"x":438,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":55,"x":444,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":56,"x":449,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":57,"x":456,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":58,"x":463,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":59,"x":471,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":60,"x":473,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":61,"x":479,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":62,"x":484,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":63,"x":491,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":64,"x":520,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":65,"x":526,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":66,"x":532,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":67,"x":538,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":68,"x":544,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":69,"x":550,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":70,"x":556,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":71,"x":573,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":72,"x":578,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":73,"x":584,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":74,"x":589,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":75,"x":596,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":76,"x":603,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":77,"x":607,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":78,"x":613,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":79,"x":619,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":80,"x":624,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":81,"x":633,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":82,"x":636,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":83,"x":643,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":84,"x":648,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":85,"x":654,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":86,"x":661,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":87,"x":666,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":88,"x":672,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":89,"x":678,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":90,"x":684,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":91,"x":690,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":92,"x":695,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":93,"x":701,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":94,"x":707,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":95,"x":736,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":96,"x":741,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":97,"x":746,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":98,"x":753,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":99,"x":757,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":100,"x":763,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":101,"x":769,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":102,"x":776,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":103,"x":783,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":104,"x":787,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":105,"x":794,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":106,"x":800,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":107,"x":805,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":108,"x":812,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":109,"x":817,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":110,"x":823,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":111,"x":829,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":112,"x":834,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":113,"x":840,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":114,"x":846,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":115,"x":852,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":116,"x":858,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":117,"x":864,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":118,"x":868,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":119,"x":876,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":120,"x":881,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":121,"x":887,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":122,"x":893,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":123,"x":899,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":124,"x":904,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":125,"x":911,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":126,"x":946,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":127,"x":948,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":128,"x":953,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":129,"x":959,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":130,"x":964,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":131,"x":970,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":132,"x":976,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":133,"x":982,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":134,"x":987,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":135,"x":993,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":136,"x":998,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":137,"x":1007,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":138,"x":1010,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":139,"x":1017,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":140,"x":1022,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":141,"x":1028,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":142,"x":1034,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":143,"x":1040,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":144,"x":1046,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":145,"x":1056,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":146,"x":1058,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":147,"x":1064,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":148,"x":1069,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":149,"x":1078,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":150,"x":1081,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":151,"x":1087,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":152,"x":1092,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":153,"x":1099,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":154,"x":1105,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":155,"x":1112,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":156,"x":1116,"state":1,"review":"PENDIENTE"},
-{"signal":"CKP","index":157,"x":1125,"state":0,"review":"PENDIENTE"},
-{"signal":"CKP","index":158,"x":1128,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":0,"x":102,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":1,"x":113,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":2,"x":193,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":3,"x":205,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":4,"x":335,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":5,"x":346,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":6,"x":360,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":7,"x":371,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":8,"x":475,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":9,"x":486,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":10,"x":500,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":11,"x":513,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":12,"x":523,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":13,"x":536,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":14,"x":615,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":15,"x":625,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":16,"x":640,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":17,"x":652,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":18,"x":753,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":19,"x":765,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":20,"x":841,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":21,"x":859,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":22,"x":862,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":23,"x":889,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":24,"x":894,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":25,"x":905,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":26,"x":918,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":27,"x":932,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":28,"x":943,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":29,"x":956,"state":0,"review":"PENDIENTE"},
-{"signal":"CMP","index":30,"x":1036,"state":1,"review":"PENDIENTE"},
-{"signal":"CMP","index":31,"x":1047,"state":0,"review":"PENDIENTE"},
+{"signal":"CKP","index":0,"x":211,"state":1,"review":"PENDIENTE"},
 ];
 let selected=-1;
 let isDragging=false;
@@ -267,6 +77,13 @@ const img=new Image();
 img.src='ngc4.jpg';
 const canvas=document.getElementById('wave');
 const ctx=canvas.getContext('2d');
+function getBandY(sig){
+ const isFnirsi=(img.naturalWidth<=700&&img.naturalHeight<=500);
+ if(isFnirsi){
+  return sig==='CKP'?{y1:205,y2:300}:{y1:120,y2:205};
+ }
+ return sig==='CKP'?{y1:300,y2:425}:{y1:150,y2:280};
+}
 function reindexEdges(keepRef){
  edges.sort((a,b)=>{
   if(a.signal!==b.signal)return a.signal==='CKP'?-1:1;
@@ -287,11 +104,10 @@ function draw(){
   ctx.beginPath();
   ctx.strokeStyle=e.signal==='CKP'?'#ff3030':'#258cff';
   ctx.lineWidth=i===selected?3:1.5;
-  let y1=e.signal==='CKP'?300:150;
-  let y2=e.signal==='CKP'?425:280;
-  ctx.moveTo(e.x,y1);ctx.lineTo(e.x,y2);ctx.stroke();
+  const b=getBandY(e.signal);
+  ctx.moveTo(e.x,b.y1);ctx.lineTo(e.x,b.y2);ctx.stroke();
   if(i===selected){
-   ctx.fillStyle='rgba(255,255,0,0.45)';ctx.fillRect(e.x-3,y1,6,y2-y1);
+   ctx.fillStyle='rgba(255,255,0,0.45)';ctx.fillRect(e.x-3,b.y1,6,b.y2-b.y1);
   }
  });
 }
@@ -308,9 +124,8 @@ function getCanvasCoords(evt){
 function findEdgeAt(pos){
  let best=-1,bestDist=8;
  edges.forEach((e,i)=>{
-  let y1=e.signal==='CKP'?290:140;
-  let y2=e.signal==='CKP'?435:290;
-  if(pos.y>=y1&&pos.y<=y2){
+  const b=getBandY(e.signal);
+  if(pos.y>=b.y1-5&&pos.y<=b.y2+5){
    let d=Math.abs(pos.x-e.x);
    if(d<=bestDist){bestDist=d;best=i;}
   }
@@ -350,9 +165,11 @@ window.addEventListener('mouseup',()=>{
 canvas.addEventListener('dblclick',evt=>{
  if(!canvas.width)return;
  const pos=getCanvasCoords(evt);
+ const bCKP=getBandY('CKP');
+ const bCMP=getBandY('CMP');
  let sig=null;
- if(pos.y>=295&&pos.y<=435)sig='CKP';
- else if(pos.y>=140&&pos.y<=285)sig='CMP';
+ if(pos.y>=bCKP.y1-5&&pos.y<=bCKP.y2+5)sig='CKP';
+ else if(pos.y>=bCMP.y1-5&&pos.y<=bCMP.y2+5)sig='CMP';
  if(!sig)return;
  const sameSig=edges.filter(e=>e.signal===sig&&e.x<pos.x);
  const prev=sameSig.length?sameSig[sameSig.length-1]:null;

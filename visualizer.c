@@ -1,4 +1,3 @@
-
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include "stb_image_write.h"
 
@@ -45,6 +44,9 @@ int save_detection_overlay(
     uint8_t *output;
     size_t i;
     int result;
+    int is_fnirsi;
+    int ckp_y1, ckp_y2;
+    int cmp_y1, cmp_y2;
 
     if (!image || !image->pixels || !ckp || !cmp || !filename)
         return 0;
@@ -62,24 +64,31 @@ int save_detection_overlay(
         (size_t)image->width * image->height * 3
     );
 
+    /* Ajustar altura de las lineas segun el tamano de la captura */
+    is_fnirsi = (image->width <= 700 && image->height <= 500);
+    ckp_y1 = is_fnirsi ? 205 : 300;
+    ckp_y2 = is_fnirsi ? 300 : 425;
+    cmp_y1 = is_fnirsi ? 120 : 150;
+    cmp_y2 = is_fnirsi ? 205 : 280;
+
     /* CKP: rojo brillante */
     for (i = 0; i < ckp->count; i++) {
-     draw_vertical_line(
-    output, image->width, image->height,
-    ckp->edges[i].x,
-    300, 425,
-    255, 0, 0
-);
+        draw_vertical_line(
+            output, image->width, image->height,
+            ckp->edges[i].x,
+            ckp_y1, ckp_y2,
+            255, 0, 0
+        );
     }
 
     /* CMP: azul brillante */
     for (i = 0; i < cmp->count; i++) {
-     draw_vertical_line(
-    output, image->width, image->height,
-    cmp->edges[i].x,
-    150, 280,
-    0, 100, 255
-);
+        draw_vertical_line(
+            output, image->width, image->height,
+            cmp->edges[i].x,
+            cmp_y1, cmp_y2,
+            0, 100, 255
+        );
     }
 
     result = stbi_write_bmp(

@@ -25,12 +25,6 @@
 #define MIN_PIXELS_COL    1
 #define MIN_SWING_PX      15.0
 
-typedef enum {
-    COLOR_RED,
-    COLOR_BLUE,
-    COLOR_GREEN,
-    COLOR_YELLOW
-} color_channel_t;
 
 static int match_color(uint8_t r, uint8_t g, uint8_t b, color_channel_t color)
 {
@@ -246,6 +240,7 @@ static int detect_color_channel(
     /* 5. Quitar pulsos de ruido */
     remove_narrow_pulses(signal);
 
+
     ok = 1;
 
 done:
@@ -254,6 +249,107 @@ done:
     free(sorted);
     free(valid);
     return ok;
+}
+
+/* Busca automaticamente la altura donde aparece el trazo de un color.
+ * Se limita a la zona horizontal de la grafica para evitar encabezados
+ * y controles del osciloscopio.
+ */
+static int find_color_y_range(
+    const analyzer_image_t *image,
+    color_channel_t color,
+    int *out_y_min,
+    int *out_y_max)
+{
+    int x, y;
+    int x_begin = X_PLOT_MIN;
+    int x_end = X_PLOT_MAX;
+    int max_count = 0;
+    int threshold;
+    int found_min = -1;
+    int found_max = -1;
+    int *row_count;
+
+    if (image == NULL || image->pixels == NULL ||
+        out_y_min == NULL || out_y_max == NULL)
+        return 0;
+
+    if (x_begin >= image->width)
+        x_begin = 0;
+
+    if (x_end > image->width)
+        x_end = image->width;
+
+    if (x_begin >= x_end || image->height <= 0)
+        return 0;
+
+    row_count = (int *)calloc((size_t)image->height, sizeof(int));
+
+    if (row_count == NULL)
+        return 0;
+
+    /* Contar pixeles del color en cada fila. */
+    for (y = 0; y < image->height; y++) {
+        for (x = x_begin; x < x_end; x++) {
+            int index = (y * image->width + x) * 3;
+
+            uint8_t r = image->pixels[index];
+            uint8_t g = image->pixels[index + 1];
+            uint8_t b = image->pixels[index + 2];
+
+            if (match_color(r, g, b, color))
+                row_count[y]++;
+        }
+
+        if (row_count[y] > max_count)
+            max_count = row_count[y];
+    }
+
+    if (max_count < 3) {
+        free(row_count);
+        return 0;
+    }
+
+    /* Ignorar filas con muy poca presencia del color. */
+    threshold = max_count / 10;
+
+    if (threshold < 2)
+        threshold = 2;
+
+    for (y = 0; y < image->height; y++) {
+        if (row_count[y] >= threshold) {
+            if (found_min == -1)
+                found_min = y;
+
+            found_max = y;
+        }
+    }
+
+    free(row_count);
+
+    if (found_min == -1 || found_max == -1)
+        return 0;
+
+    /* Margen para incluir el grosor del trazo y sus transiciones. */
+    found_min -= 6;
+    found_max += 6;
+
+    if (found_min < 0)
+        found_min = 0;
+
+    if (found_max >= image->height)
+        found_max = image->height - 1;
+
+    if (found_max - found_min < MIN_SWING_PX)
+        return 0;
+
+    *out_y_min = found_min;
+    *out_y_max = found_max;
+
+    printf("Region vertical automatica: Y=%d a Y=%d\n",
+           found_min, found_max);
+
+    return 1;
 }
 
 /* Funcion auxiliar para auto-asignar CKP (mas flancos) y CMP (menos flancos) en FNIRSI */
@@ -287,41 +383,52 @@ static int detect_fnirsi_pair(
         return ok_yellow;
     }
 }
-
 int detect_ckp_edges(
     const analyzer_image_t *image,
     detected_signal_t *signal)
 {
+    int y_min;
+    int y_max;
+
     if (image == NULL || signal == NULL)
         return 0;
 
-    /* Si es captura FNIRSI (~601x447), auto-detectar entre verde y amarillo */
+    /* FNIRSI: conservar deteccion automatica verde/amarillo. */
     if (image->width <= 700 && image->height <= 500) {
         detected_signal_t dummy_cmp;
         return detect_fnirsi_pair(image, signal, &dummy_cmp);
     }
 
-    /* Captura grande original: CKP = ROJO */
-    return detect_color_channel(
-        image, signal, COLOR_RED,
-        X_PLOT_MIN, X_PLOT_MAX, 300, 425, "CKP");
-}
+    /* Capturas grandes: CKP AZUL */
+    if (!find_color_y_range(image, COLOR_BLUE, &y_min, &y_max))
+        return 0;
 
-int detect_cmp_edges(
+    return detect_color_channel(
+        image, signal, COLOR_BLUE,
+        X_PLOT_MIN, X_PLOT_MAX,
+        y_min, y_max, "CKP");
+}int detect_cmp_edges(
     const analyzer_image_t *image,
     detected_signal_t *signal)
 {
+    int y_min;
+    int y_max;
+
     if (image == NULL || signal == NULL)
         return 0;
 
-    /* Si es captura FNIRSI (~601x447), auto-detectar entre verde y amarillo */
+    /* FNIRSI: conservar deteccion automatica verde/amarillo. */
     if (image->width <= 700 && image->height <= 500) {
         detected_signal_t dummy_ckp;
         return detect_fnirsi_pair(image, &dummy_ckp, signal);
     }
 
-    /* Captura grande original: CMP = AZUL */
+    /* Capturas grandes: CMP ROJO */
+    if (!find_color_y_range(image, COLOR_RED, &y_min, &y_max))
+        return 0;
+
     return detect_color_channel(
-        image, signal, COLOR_BLUE,
-        X_PLOT_MIN, X_PLOT_MAX, 150, 280, "CMP");
+        image, signal, COLOR_RED,
+        X_PLOT_MIN, X_PLOT_MAX,
+        y_min, y_max, "CMP");
 }
